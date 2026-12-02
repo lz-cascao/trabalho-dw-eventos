@@ -9,10 +9,12 @@ if (!isset($_SESSION['idusuarios'])) {
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <title>Sistema de Eventos</title>
 </head>
+
 <body>
 
     <h1>Sistema de Eventos</h1>
@@ -25,9 +27,11 @@ if (!isset($_SESSION['idusuarios'])) {
 
     <ul>
         <li><a href="meu_perfil.php">Meu perfil</a></li>
-        <li><a href="listar_eventos.php">Eventos</a></li>
+        <li><a href="listar_eventos.php">Visualizar eventos</a></li>
+        <li><a href="cadastro_evento.php">Cadastrar evento</a></li>
         <li><a href="logout.php">Sair</a></li>
     </ul>
 
 </body>
+
 </html>
