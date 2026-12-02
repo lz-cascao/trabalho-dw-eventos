@@ -80,3 +80,27 @@ ENGINE = InnoDB;
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+
+USE banco_eventos;
+
+-- USUÁRIOS DE TESTE
+INSERT INTO usuarios (nome, email, senha, foto) VALUES
+('Luiz Otávio', 'luiz@gmail.com', '123456', ''),
+('João Silva', 'joao@gmail.com', '123456', ''),
+('Maria Oliveira', 'maria@gmail.com', '123456', ''),
+('Ana Costa', 'ana@gmail.com', '123456', '');
+
+-- EVENTOS DE TESTE
+INSERT INTO eventos
+(titulo, descricao, data_evento, local, banner, recursos, organizador_id)
+VALUES
+('Feira de Tecnologia', 'Evento voltado à apresentação de projetos tecnológicos.', '2027-03-15 14:00:00', 'Instituto Federal Goiano', '', 'Projetor, Computadores', 1),
+('Palestra sobre Programação', 'Palestra introdutória sobre desenvolvimento web.', '2027-04-10 19:00:00', 'Auditório Principal', '', 'Projetor, Microfone', 2),
+('Workshop de Banco de Dados', 'Atividade prática sobre bancos de dados relacionais.', '2027-05-20 09:00:00', 'Laboratório de Informática', '', 'Computadores', 3);
+
+-- INSCRIÇÕES DE TESTE
+INSERT INTO inscricoes (usuario_id, evento_id) VALUES
+(2, 1),
+(3, 1),
+(4, 2),
+(2, 3);
