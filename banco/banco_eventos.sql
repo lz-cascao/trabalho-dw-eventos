@@ -8,19 +8,19 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
 
 -- -----------------------------------------------------
--- Schema mydb
+-- Schema banco_eventos
 -- -----------------------------------------------------
 
 -- -----------------------------------------------------
--- Schema mydb
+-- Schema banco_eventos
 -- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `mydb` DEFAULT CHARACTER SET utf8 ;
-USE `mydb` ;
+CREATE SCHEMA IF NOT EXISTS `banco_eventos` DEFAULT CHARACTER SET utf8 ;
+USE `banco_eventos` ;
 
 -- -----------------------------------------------------
--- Table `mydb`.`usuarios`
+-- Table `banco_eventos`.`usuarios`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `mydb`.`usuarios` (
+CREATE TABLE IF NOT EXISTS `banco_eventos`.`usuarios` (
   `idusuarios` INT NOT NULL AUTO_INCREMENT,
   `nome` VARCHAR(100) NOT NULL,
   `email` VARCHAR(100) NOT NULL,
@@ -32,9 +32,9 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`eventos`
+-- Table `banco_eventos`.`eventos`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `mydb`.`eventos` (
+CREATE TABLE IF NOT EXISTS `banco_eventos`.`eventos` (
   `ideventos` INT NOT NULL AUTO_INCREMENT,
   `titulo` VARCHAR(150) NOT NULL,
   `descricao` TEXT NULL,
@@ -47,16 +47,16 @@ CREATE TABLE IF NOT EXISTS `mydb`.`eventos` (
   INDEX `fk_eventos_usuarios1_idx` (`organizador_id` ASC) VISIBLE,
   CONSTRAINT `fk_eventos_usuarios1`
     FOREIGN KEY (`organizador_id`)
-    REFERENCES `mydb`.`usuarios` (`idusuarios`)
+    REFERENCES `banco_eventos`.`usuarios` (`idusuarios`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`inscricoes`
+-- Table `banco_eventos`.`inscricoes`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `mydb`.`inscricoes` (
+CREATE TABLE IF NOT EXISTS `banco_eventos`.`inscricoes` (
   `idinscricoes` INT NOT NULL AUTO_INCREMENT,
   `data_inscricao` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   `usuario_id` INT NOT NULL,
@@ -66,12 +66,12 @@ CREATE TABLE IF NOT EXISTS `mydb`.`inscricoes` (
   INDEX `fk_inscricoes_eventos1_idx` (`evento_id` ASC) VISIBLE,
   CONSTRAINT `fk_inscricoes_usuarios`
     FOREIGN KEY (`usuario_id`)
-    REFERENCES `mydb`.`usuarios` (`idusuarios`)
+    REFERENCES `banco_eventos`.`usuarios` (`idusuarios`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_inscricoes_eventos1`
     FOREIGN KEY (`evento_id`)
-    REFERENCES `mydb`.`eventos` (`ideventos`)
+    REFERENCES `banco_eventos`.`eventos` (`ideventos`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
