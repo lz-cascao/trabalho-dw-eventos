@@ -36,9 +36,8 @@ $resultado = mysqli_query($conexao, $sql);
                 <td><?php echo $usuario['email']; ?></td>
 
                 <td>
-                    <a href="editar_usuario.php?id=<?php echo $usuario['idusuarios']; ?>">
-                        Editar
-                    </a>
+                    <a href="editar_usuario.php?id=<?php echo $usuario['idusuarios']; ?>">Editar</a>
+                    <a href="excluir_usuario.php?id=<?php echo $usuario['idusuarios']; ?>" onclick="return confirm('Tem certeza que deseja excluir este usuário?')">Excluir</a>
                 </td>
             </tr>
 

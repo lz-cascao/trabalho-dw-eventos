@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Eventos</title>
 </head>
+
 <body>
 
     <h1>Login</h1>
@@ -25,5 +27,9 @@
 
     </form>
 
+    <br>
+    <a href="cadastro_usuario.php">Ainda não tem uma conta? Cadastre-se</a>
+
 </body>
+
 </html>
