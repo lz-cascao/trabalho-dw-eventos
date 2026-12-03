@@ -9,64 +9,97 @@ if (!isset($_SESSION['idusuarios'])) {
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar Evento</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>Cadastrar Evento</h1>
+    <h1>Cadastrar novo evento</h1>
 
     <form action="salvar_evento.php" method="POST" enctype="multipart/form-data">
 
-        <label>Título:</label><br>
-        <input type="text" name="titulo" maxlength="150" required>
-        <br><br>
+        <h2>Informações do evento</h2>
 
-        <label>Descrição:</label><br>
-        <textarea name="descricao"></textarea>
-        <br><br>
+        <label for="titulo">Título:</label>
+        <input type="text" id="titulo" name="titulo" maxlength="150" required>
 
-        <label>Data e horário:</label><br>
-        <input type="datetime-local" name="data_evento" required>
-        <br><br>
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" name="descricao" placeholder="Descreva o evento..."></textarea>
 
-        <label>Local:</label><br>
-        <input type="text" name="local" maxlength="150" required>
-        <br><br>
+        <label for="data_evento">Data e horário:</label>
+        <input type="datetime-local" id="data_evento" name="data_evento" required>
 
-        <label>Banner do evento:</label><br>
-        <input type="file" name="banner" accept="image/jpeg,image/png,image/webp">
-        <small>JPG, PNG ou WEBP. Máximo de 2 MB.</small>
-        <br><br>
+        <label for="local">Local:</label>
+        <input type="text" id="local" name="local" maxlength="150" required>
 
-        <label>Recursos necessários:</label><br>
+        <hr>
 
-        <input type="checkbox" name="recursos[]" value="Projetor">
-        Projetor<br>
+        <h2>Banner do evento</h2>
 
-        <input type="checkbox" name="recursos[]" value="Computadores">
-        Computadores<br>
+        <label for="banner">Selecione uma imagem:</label>
+        <input
+            type="file"
+            id="banner"
+            name="banner"
+            accept="image/jpeg,image/png,image/webp">
 
-        <input type="checkbox" name="recursos[]" value="Microfone">
-        Microfone<br>
+        <small>Formatos aceitos: JPG, PNG e WEBP. Tamanho máximo: 2 MB.</small>
 
-        <input type="checkbox" name="recursos[]" value="Internet">
-        Internet<br>
+        <hr>
 
-        <input type="checkbox" name="recursos[]" value="Caixa de som">
-        Caixa de som<br>
+        <h2>Recursos necessários</h2>
 
-        <input type="checkbox" name="recursos[]" value="Outros">
-        Outros<br><br>
+        <p>Selecione os recursos necessários para a realização do evento:</p>
+
+        <div class="recursos-lista">
+
+            <label>
+                <input type="checkbox" name="recursos[]" value="Projetor">
+                Projetor
+            </label>
+
+            <label>
+                <input type="checkbox" name="recursos[]" value="Computadores">
+                Computadores
+            </label>
+
+            <label>
+                <input type="checkbox" name="recursos[]" value="Microfone">
+                Microfone
+            </label>
+
+            <label>
+                <input type="checkbox" name="recursos[]" value="Internet">
+                Internet
+            </label>
+
+            <label>
+                <input type="checkbox" name="recursos[]" value="Caixa de som">
+                Caixa de som
+            </label>
+
+            <label>
+                <input type="checkbox" name="recursos[]" value="Outros">
+                Outros
+            </label>
+
+        </div>
+
+        <br>
 
         <button type="submit">Cadastrar evento</button>
 
+        <a href="listar_eventos.php" class="botao botao-secundario">
+            Cancelar
+        </a>
+
     </form>
 
-    <br>
-    <a href="listar_eventos.php">Voltar aos eventos</a>
-
 </body>
+
 </html>

@@ -27,39 +27,63 @@ $usuario = mysqli_fetch_assoc($resultado);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meu Perfil</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="pagina-perfil">
 
     <h1>Meu Perfil</h1>
 
-    <?php if ($usuario['foto'] != "") { ?>
-        <img src="<?php echo htmlspecialchars($usuario['foto']); ?>"
-            alt="Foto de perfil"
-            width="150">
-    <?php } else { ?>
-        <p>Você ainda não possui uma foto de perfil.</p>
-    <?php } ?>
+    <div class="perfil-card">
 
-    <p>
-        <strong>Nome:</strong>
-        <?php echo htmlspecialchars($usuario['nome']); ?>
-    </p>
+        <div class="perfil-cabecalho">
 
-    <p>
-        <strong>E-mail:</strong>
-        <?php echo htmlspecialchars($usuario['email']); ?>
-    </p>
+            <?php if ($usuario['foto'] != "") { ?>
 
-    <br>
+                <img
+                    src="<?php echo htmlspecialchars($usuario['foto']); ?>"
+                    alt="Foto de perfil"
+                    class="foto-perfil">
 
-    <a href="editar_perfil.php">Editar meu perfil</a>
-    <br><br>
-    <a href="excluir_perfil.php" onclick="return confirm('Tem certeza que deseja excluir sua conta?')"> Excluir minha conta </a>
+            <?php } else { ?>
 
-    <br><br>
+                <div class="foto-sem-perfil">
+                    Sem foto
+                </div>
 
-    <a href="index.php">Voltar ao início</a>
+            <?php } ?>
+
+            <h2><?php echo htmlspecialchars($usuario['nome']); ?></h2>
+
+            <p><?php echo htmlspecialchars($usuario['email']); ?></p>
+
+        </div>
+
+        <hr>
+
+        <div class="perfil-informacoes">
+
+            <p>
+                <strong>Nome:</strong><br>
+                <?php echo htmlspecialchars($usuario['nome']); ?>
+            </p>
+
+            <p>
+                <strong>E-mail:</strong><br>
+                <?php echo htmlspecialchars($usuario['email']); ?>
+            </p>
+
+        </div>
+
+        <div class="perfil-acoes">
+
+            <a href="editar_perfil.php" class="botao"> Editar meu perfil </a>
+            <a href="excluir_perfil.php" class="botao botao-perigo" onclick="return confirm('Tem certeza que deseja excluir sua conta?')"> Excluir minha conta </a>
+            <a href="index.php" class="botao botao-secundario"> Voltar ao início </a>
+
+        </div>
+
+    </div>
 
 </body>
 
